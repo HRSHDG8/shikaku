@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f1e9d8">
+<title>Shikaku — a puzzle of divided squares</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,30..100,0..1;1,9..144,300..900,30..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span class="rule rule-left" aria-hidden="true"></span>
+      <h1 class="title"><span class="title-letter accent">S</span>hikaku</h1>
+      <span class="rule rule-right" aria-hidden="true"></span>
+    </div>
+    <p class="strapline">
+      <span class="series-mark">№ <span id="puzzle-number">001</span></span>
+      <span class="dot">·</span>
+      <em>a puzzle of divided squares</em>
+      <span class="dot">·</span>
+      <span class="origin">仕掛</span>
+    </p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel panel-left">
+      <section class="panel-section">
+        <h2 class="panel-heading">Rules</h2>
+        <ol class="rules-list">
+          <li>Divide the grid into rectangles.</li>
+          <li>Each rectangle holds <em>one</em> number.</li>
+          <li>The number equals the rectangle's area.</li>
+        </ol>
+      </section>
+      <section class="panel-section">
+        <h2 class="panel-heading">Hand</h2>
+        <ul class="controls-list">
+          <li><kbd>drag</kbd><span>draw a rectangle</span></li>
+          <li><kbd>click</kbd><span>remove or place 1×1</span></li>
+          <li><kbd>R</kbd><span>new puzzle</span></li>
+          <li><kbd>C</kbd><span>check progress</span></li>
+        </ul>
+      </section>
+      <div class="chop" aria-hidden="true">
+        <span class="chop-char">四</span>
+        <span class="chop-char">角</span>
+      </div>
+    </aside>
+
+    <section class="board-wrap">
+      <div class="board-frame">
+        <div class="board-corner tl" aria-hidden="true"></div>
+        <div class="board-corner tr" aria-hidden="true"></div>
+        <div class="board-corner bl" aria-hidden="true"></div>
+        <div class="board-corner br" aria-hidden="true"></div>
+        <div id="board" class="board" role="application" aria-label="Shikaku puzzle board">
+          <div id="rects" class="rects" aria-hidden="true"></div>
+          <div id="preview" class="preview" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="board-meta">
+        <div class="meta-cell">
+          <span class="meta-label">elapsed</span>
+          <span class="meta-value" id="timer">00:00</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">moves</span>
+          <span class="meta-value" id="moves">0</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">filled</span>
+          <span class="meta-value"><span id="filled">0</span><span class="meta-sub">/<span id="total">0</span></span></span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel panel-right">
+      <section class="panel-section">
+        <h2 class="panel-heading">Difficulty</h2>
+        <div class="difficulty" id="difficulty">
+          <button class="diff-btn" data-size="5" data-label="Easy">
+            <span class="diff-label">Easy</span>
+            <span class="diff-dim">5 × 5</span>
+          </button>
+          <button class="diff-btn is-active" data-size="7" data-label="Medium">
+            <span class="diff-label">Medium</span>
+            <span class="diff-dim">7 × 7</span>
+          </button>
+          <button class="diff-btn" data-size="10" data-label="Hard">
+            <span class="diff-label">Hard</span>
+            <span class="diff-dim">10 × 10</span>
+          </button>
+          <button class="diff-btn" data-size="13" data-label="Master">
+            <span class="diff-label">Master</span>
+            <span class="diff-dim">13 × 13</span>
+          </button>
+        </div>
+      </section>
+      <section class="panel-section">
+        <h2 class="panel-heading">Actions</h2>
+        <div class="actions">
+          <button id="new-game" class="btn btn-primary">
+            <span>New puzzle</span>
+            <span class="btn-mark">↻</span>
+          </button>
+          <button id="check" class="btn btn-secondary">
+            <span>Check progress</span>
+            <span class="btn-mark">✓</span>
+          </button>
+          <button id="clear" class="btn btn-ghost">
+            <span>Clear board</span>
+            <span class="btn-mark">⌫</span>
+          </button>
+        </div>
+      </section>
+      <div class="colophon">
+        Printed in browser ·
+        <span id="dim-label">7 × 7</span> ·
+        <span id="clue-count">0</span> clues
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-left">Shikaku · MMXXVI</span>
+    <span class="footer-right">drag to draw — each region a perfect rectangle</span>
+  </footer>
+
+  <div class="win-overlay" id="win-overlay" aria-hidden="true">
+    <div class="win-card">
+      <div class="win-seal" aria-hidden="true">
+        <span>完</span>
+      </div>
+      <p class="win-kicker">No. <span id="win-number">001</span></p>
+      <h2 class="win-title"><em>Solved.</em></h2>
+      <div class="win-stats">
+        <div><span class="meta-label">time</span><span class="meta-value" id="win-time">00:00</span></div>
+        <div class="win-rule" aria-hidden="true"></div>
+        <div><span class="meta-label">moves</span><span class="meta-value" id="win-moves">0</span></div>
+        <div class="win-rule" aria-hidden="true"></div>
+        <div><span class="meta-label">grid</span><span class="meta-value" id="win-grid">7×7</span></div>
+      </div>
+      <button id="win-next" class="btn btn-primary">
+        <span>Next puzzle</span>
+        <span class="btn-mark">→</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
